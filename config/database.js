@@ -1,16 +1,10 @@
 const Sequelize = require('sequelize');
 
+if (!process.env.DATABASE_URL) {
+    throw new Error('Set DATABASE_URL in the server environment before starting the application.');
+}
 
-module.exports = new Sequelize('codegig', 'postgres', 'parool',{
-    host:'localhost',
+module.exports = new Sequelize(process.env.DATABASE_URL, {
     dialect: 'postgres',
-    operatorsAliases: false,
-
-    pool: {
-        max: 5,
-        min: 0,
-        acquire: 30000,
-        idle: 10000
-    },
-
+    pool: { max: 5, min: 0, acquire: 30000, idle: 10000 }
 });
